@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Trieuses{% endblock %}
+
+{% block content %}
+
+<div class="main-content" style="padding: 2rem;">
+    <div class="page-header">
+        <h2 class="page-title">📋 Liste des Trieuses</h2>
+        <p class="page-subtitle">Ajouter une nouvelle trieuse ou gérer les existantes</p>
+    </div>
+
+    <!-- FORMULAIRE AJOUT -->
+    <div class="card" style="margin-bottom: 2rem; max-width: 500px;">
+        <form method="POST" action="{{ url_for('trieuse_add') }}" class="form-container">
+            <div class="form-group">
+                <label class="form-label" for="matricule">Matricule</label>
+                <input class="form-input" type="text" id="matricule" name="matricule" placeholder="Matricule" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="nom">Nom</label>
+                <input class="form-input" type="text" id="nom" name="nom" placeholder="Nom" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="width: 100%;">Ajouter</button>
+        </form>
+    </div>
+
+    <!-- TABLEAU DES TRIEUSES -->
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Matricule</th>
+                    <th>Nom</th>
+                    <th>Date Création</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tr in trieuses %}
+                <tr>
+                    <td>{{ tr.id }}</td>
+                    <td>{{ tr.matricule }}</td>
+                    <td>{{ tr.nom }}</td>
+                    <td>{{ tr.date_creation.strftime("%d/%m/%Y") }}</td>
+                    <td style="display:flex; gap:0.5rem; flex-wrap: wrap;">
+                        <a href="{{ url_for('trieuse_edit', id=tr.id) }}" class="btn btn-secondary btn-sm">Modifier</a>
+                        <a href="{{ url_for('trieuse_absences', id=tr.id) }}" class="btn btn-outline btn-sm">Absences / Congés</a>
+                        <a href="{{ url_for('trieuse_delete', id=tr.id) }}" class="btn btn-outline btn-sm">Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- RESPONSIVE IMPROVEMENTS -->
+<style>
+    @media (max-width: 1024px) {
+        .table {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: center;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        .form-container {
+            max-width: 100%;
+        }
+        td a.btn {
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .page-title {
+            font-size: 1.5rem;
+        }
+        .page-subtitle {
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}

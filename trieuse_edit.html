@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier Trieuse{% endblock %}
+
+{% block content %}
+<div class="main-content" style="padding: 2rem; max-width: 500px; margin: auto;">
+    <div class="page-header">
+        <h2 class="page-title">✏️ Modifier Trieuse</h2>
+        <p class="page-subtitle">Mettez à jour les informations de la trieuse</p>
+    </div>
+
+    <div class="card" style="padding: 2rem;">
+        <form method="POST" class="form-container">
+            <div class="form-group">
+                <label class="form-label" for="matricule">Matricule</label>
+                <input class="form-input" type="text" id="matricule" name="matricule" value="{{ trieuse.matricule }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="nom">Nom</label>
+                <input class="form-input" type="text" id="nom" name="nom" value="{{ trieuse.nom }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Enregistrer</button>
+        </form>
+        <p class="mt-2 text-center"><a href="{{ url_for('trieuses') }}">⬅️ Retour à la liste</a></p>
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        .page-header { text-align: center; }
+        .form-input { width: 100%; }
+        .btn { width: 100%; }
+    }
+</style>
+{% endblock %}

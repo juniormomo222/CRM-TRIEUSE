@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Opérations - CRM{% endblock %}
+
+{% block content %}
+
+<div class="main-content" style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <h2 class="page-title">📋 Liste des Opérations</h2>
+    <p class="page-subtitle">Ajouter, modifier ou supprimer une opération</p>
+
+    <!-- FORMULAIRE AJOUT OPERATION -->
+    <form method="POST" action="{{ url_for('operation_add') }}" class="form-container"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        
+        <select name="trieuse_id" required class="form-input" style="padding: 0.5rem;">
+            <option value="">Sélectionner une Trieuse</option>
+            {% for tr in trieuses %}
+            <option value="{{ tr.id }}">{{ tr.nom }} ({{ tr.matricule }})</option>
+            {% endfor %}
+        </select>
+
+        <select name="type_billet" required class="form-input" style="padding: 0.5rem;">
+            <option value="">Type Billet</option>
+            {% for billet in BILLETS %}
+            <option value="{{ billet }}">{{ billet }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="type_tri" required class="form-input" style="padding: 0.5rem;">
+            <option value="">Type Tri</option>
+            {% for tri in TRIS %}
+            <option value="{{ tri }}">{{ tri }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="nb_billets" placeholder="Nombre Billets" required class="form-input" style="padding: 0.5rem;">
+        <input type="number" step="0.01" name="prime" placeholder="Prime" required class="form-input" style="padding: 0.5rem;">
+        <input type="date" name="date_operation" required class="form-input" style="padding: 0.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.5rem;">Ajouter</button>
+    </form>
+
+    <!-- TABLEAU DES OPERATIONS -->
+    <div style="overflow-x: auto;">
+        <table class="table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Trieuse</th>
+                    <th>Type Billet</th>
+                    <th>Type Tri</th>
+                    <th>Nb Billets</th>
+                    <th>Prime</th>
+                    <th>Date Opération</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for op in operations %}
+                <tr>
+                    <td>{{ op.id }}</td>
+                    <td>{{ op.trieuse.nom }} ({{ op.trieuse.matricule }})</td>
+                    <td>{{ op.type_billet }}</td>
+                    <td>{{ op.type_tri }}</td>
+                    <td>{{ op.nb_billets }}</td>
+                    <td>{{ op.prime }}</td>
+                    <td>{{ op.date_operation.strftime("%d/%m/%Y") }}</td>
+                    <td style="display:flex; gap:0.5rem; flex-wrap: wrap;">
+                        <a href="{{ url_for('operation_edit', id=op.id) }}" class="btn btn-secondary btn-sm">Modifier</a>
+                        <a href="{{ url_for('operation_delete', id=op.id) }}" class="btn btn-outline btn-sm"
+                           onclick="return confirm('Voulez-vous vraiment supprimer cette opération ?')">Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- RESPONSIVE -->
+<style>
+    @media (max-width: 1024px) {
+        .table {
+            font-size: 0.9rem;
+        }
+    }
+    @media (max-width: 768px) {
+        .form-container {
+            grid-template-columns: 1fr !important;
+        }
+        td a.btn {
+            font-size: 0.8rem;
+        }
+    }
+    @media (max-width: 480px) {
+        h2.page-title {
+            font-size: 1.5rem;
+        }
+        .table th, .table td {
+            padding: 0.25rem 0.5rem;
+        }
+    }
+</style>
+
+{% endblock %}

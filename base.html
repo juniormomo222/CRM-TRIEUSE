@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRM Trieuses{% endblock %}</title>
+
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <!-- ===== HEADER / NAV ===== -->
+    <header class="header">
+        <div class="container navbar">
+           <a href="{{ url_for('dashboard') }}" class="logo">CRM Trieuses</a>
+
+            <button class="mobile-menu-btn">&#9776;</button>
+
+            <ul class="nav-menu">
+               
+
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a></li>
+                    <li><a href="{{ url_for('trieuses') }}" class="nav-link">Trieuses</a></li>
+                    <li><a href="{{ url_for('operations') }}" class="nav-link">Opérations</a></li>
+                    <li><a href="{{ url_for('consultation') }}" class="nav-link">Consultation</a></li>
+                    <li class="user-info">Bonjour {{ session.get('username') }}</li>
+                    <li><a href="{{ url_for('logout') }}" class="nav-link btn-secondary">Déconnexion</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="nav-link">Connexion</a></li>
+                    <li><a href="{{ url_for('register') }}" class="nav-link">Inscription</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== FLASH MESSAGES ===== -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="flash-close">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main class="main-content container">
+        {% block content %}{% endblock %}
+    </main>
+
+   
+    <!-- ===== JS ===== -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

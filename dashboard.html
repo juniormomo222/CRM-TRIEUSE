@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CRM Trieuses{% endblock %}
+
+{% block content %}
+
+
+<!-- MAIN DASHBOARD -->
+<div class="main-content" style="padding: 2rem;">
+    <div class="page-header">
+        <h2 class="page-title">📊 Tableau de Bord</h2>
+        <p class="page-subtitle">Accédez rapidement aux sections principales</p>
+    </div>
+
+    <div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Trieuses</h3>
+            </div>
+            <p><a href="{{ url_for('trieuses') }}" class="btn btn-primary btn-sm" style="width: 100%;">Gérer les trieuses</a></p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Opérations</h3>
+            </div>
+            <p><a href="{{ url_for('operations') }}" class="btn btn-secondary btn-sm" style="width: 100%;">Ajouter / Consulter</a></p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Consultation</h3>
+            </div>
+            <p><a href="{{ url_for('consultation') }}" class="btn btn-outline btn-sm" style="width: 100%;">Voir les primes</a></p>
+        </div>
+    </div>
+</div>
+
+
+<!-- RESPONSIVE IMPROVEMENTS -->
+<style>
+    /* Grid responsive */
+    @media (max-width: 1024px) {
+        .cards {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: center;
+        }
+        .cards {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .card p a {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .page-title {
+            font-size: 1.5rem;
+        }
+        .page-subtitle {
+            font-size: 0.95rem;
+        }
+        .card {
+            padding: 1rem;
+        }
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}

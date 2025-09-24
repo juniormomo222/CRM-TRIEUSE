@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Modifier Opération{% endblock %}
+
+{% block content %}
+<div class="main-content" style="padding:2rem; max-width:600px; margin:auto;">
+    <h2>Modifier l'opération #{{ operation.id }}</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="trieuse_id">Trieuse</label>
+            <select name="trieuse_id" required>
+                {% for tr in trieuses %}
+                <option value="{{ tr.id }}" {% if tr.id == operation.trieuse_id %}selected{% endif %}>
+                    {{ tr.nom }} ({{ tr.matricule }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="type_billet">Type Billet</label>
+            <select name="type_billet" required>
+                {% for billet in [500,1000,2000,5000,10000] %}
+                <option value="{{ billet }}" {% if billet == operation.type_billet|int %}selected{% endif %}>
+                    {{ billet }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="type_tri">Type Tri</label>
+            <select name="type_tri" required>
+                {% for tri in ["Tri manuel","Tri mécanique","Tri de contrôle"] %}
+                <option value="{{ tri }}" {% if tri == operation.type_tri %}selected{% endif %}>{{ tri }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="nb_billets">Nombre Billets</label>
+            <input type="number" name="nb_billets" value="{{ operation.nb_billets }}" required>
+        </div>
+        <div class="form-group">
+            <label for="prime">Prime</label>
+            <input type="number" step="0.01" name="prime" value="{{ operation.prime }}" required>
+        </div>
+        <div class="form-group">
+            <label for="date_operation">Date Opération</label>
+            <input type="date" name="date_operation" value="{{ operation.date_operation }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Modifier</button>
+    </form>
+</div>
+{% endblock %}

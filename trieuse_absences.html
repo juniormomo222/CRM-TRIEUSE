@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Absences & Congés{% endblock %}
+
+{% block content %}
+<div class="main-content" style="padding: 2rem; max-width: 600px; margin: auto;">
+    <div class="page-header">
+        <h2 class="page-title">📅 Gestion des Absences & Congés</h2>
+        <p class="page-subtitle">Trieuse : <strong>{{ trieuse.nom }}</strong> ({{ trieuse.matricule }})</p>
+    </div>
+
+    <div class="card" style="padding: 2rem;">
+        <form method="POST" class="form-container">
+            <div class="form-group">
+                <label class="form-label" for="absences">Absences (dates séparées par des virgules)</label>
+                <input class="form-input" type="text" id="absences" name="absences" value="{{ trieuse.absences }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="conges">Congés (dates séparées par des virgules)</label>
+                <input class="form-input" type="text" id="conges" name="conges" value="{{ trieuse.conges }}">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Enregistrer</button>
+        </form>
+        <p class="mt-2 text-center"><a href="{{ url_for('trieuses') }}">⬅️ Retour à la liste</a></p>
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        .page-header { text-align: center; }
+        .form-input { width: 100%; }
+        .btn { width: 100%; }
+    }
+</style>
+{% endblock %}
